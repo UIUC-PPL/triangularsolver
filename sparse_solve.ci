@@ -22,8 +22,10 @@ mainmodule sparse_solve {
 			when getDeps(int size, rowAttr deps[size])	serial {setDeps(size, deps);}
 			
 			if(onDiagonalChare)
+			{
 			when getSection(CProxySection_ColumnsSolve nondiags, bool emptySec, CkGroupID mCastGrpId)
 			serial {setSection(nondiags, emptySec, mCastGrpId);}
+			}
 			
 			serial { contribute(CkCallback(CkReductionTarget(Main, initDone), mainProxy)); }
 		};
